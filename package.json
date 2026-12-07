@@ -19,11 +19,12 @@
     },
     "scripts": {
         "dev": "node node_modules/vite/bin/vite.js",
-        "build": "tsc && node node_modules/vite/bin/vite.js build",
+        "build": "npm run sync:manifest && tsc && node node_modules/vite/bin/vite.js build",
         "lint:js": "eslint --ext .js,.jsx,.ts,.tsx .",
         "lint:styles": "stylelint '{styles,src}/**/*.{css,scss}' --allow-empty-input",
         "typecheck": "tsc",
-        "lint": "echo skip"
+        "lint": "echo skip",
+        "sync:manifest": "node -e \"require('fs').copyFileSync('manifest.json', 'public/manifest.json')\""
     },
     "dependencies": {
         "@gravity-ui/icons": "2.22.0",
